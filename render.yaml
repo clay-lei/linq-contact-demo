@@ -1,0 +1,23 @@
+# Render Blueprint：将仓库连到 Render 后可用「Blueprint」一键创建服务
+# 也可在 Dashboard 手动创建 Web Service，不必使用此文件
+services:
+  - type: web
+    name: linq-demo
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      # 部署完成后设为：https://你的服务名.onrender.com（不要末尾斜杠）
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: LINQ_API_TOKEN
+        sync: false
+      - key: LINQ_FROM_NUMBER
+        sync: false
+      # 可选：不设则使用内置模板文案
+      - key: OPENAI_API_KEY
+        sync: false
