@@ -235,10 +235,7 @@ app.post('/send-contact', async (req, res) => {
     };
     persistContacts(contactStore);
 
-    const baseUrl = (process.env.PUBLIC_BASE_URL || `http://localhost:${PORT}`).replace(
-      /\/$/,
-      ''
-    );
+    const baseUrl = (process.env.BASE_URL || `http://localhost:${PORT}`).replace(/\/$/, '');
     const link = `${baseUrl}/contact/${id}`;
 
     // 🔥 AI generate
